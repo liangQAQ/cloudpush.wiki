@@ -31,6 +31,6 @@ spring.cloud.nacos.config.server-addr=*.*.*.*:8848`
 `hostip: *.*.*.*`
   * 优先启动eureka:<br/>
   注册中心优先没的说,task模块目前只用于根据连接数量计算websocket连接的动态路由,也不是运行环境的必要条件（如果不启动就是默认的等比负载）
-## 3.启动客户端测试连接
+## 4.启动客户端测试连接
   * [web测试页面](https://github.com/liangQAQ/cloudpush/raw/master/tools/client.html)<br/>
   本人由于涉猎的广度有限。。目前只能用简单的web页面连websocket进行测试..其他客户端sdk等待大家来开发+_+.
