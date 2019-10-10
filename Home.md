@@ -1,6 +1,6 @@
 cloudpush是我对于springcloud微服务框架的一个学习实践，旨在学习微服务架构的同时，实现一个基于websocket协议，可水平拓展的分布式推送产品。
 # cloudpush部署
-  1.启动配置中心nacos<br/><br/>
+  1.启动配置中心nacos<br/>
   2.启动中间件redis,RocketMQ<br/>
   3.启动各模块cloudpush*<br/>
   4.启动客户端测试连接<br/>
