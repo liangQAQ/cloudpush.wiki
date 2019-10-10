@@ -21,16 +21,19 @@ cloudpush是我对于springcloud微服务框架的一个学习实践，旨在学
 ## 3.启动各模块cloudpush*
   * 设置各模块配置中心:<br/>
 用于各服务从配置中心来获取eureka,redis,mq等中间件公共地址<br/>
-路径:`cloudpush*\src\main\resources\bootstrap.properties中`<br/>
-`# 修改配置中心url
-
-spring.cloud.nacos.config.server-addr=*.*.*.*:8848`
+路径:`cloudpush*\src\main\resources\bootstrap.properties`中<br/>
+```sh
+# 修改配置中心url
+spring.cloud.nacos.config.server-addr=*.*.*.*:8848
+```
   * 设置websocket服务节点的所在ip<br/>
   由于启动的netty端口做websocket服务而不是springboot自带的tomcat端口，不能根据服务名路由，而且这里websocket的握手请求有通过网关优先分配给较少连接数的服务的设计,所以这里需要手动配置websocket应用节点的ip，即网关通过该ip来访问到具体的websocket应用的地址(一般为与网关通信的内网地址),端口会自适不用配置(默认从9000开始绑定，启动不成功就+1再尝试绑定，直到启动成功为止),启动成功后会写入redis进行计算<br/>
 路径:`cloudpush-websocket\src\main\resources\application.yml`<br/>
-`hostip: *.*.*.*`
+```
+hostip: *.*.*.*
+```
   * 优先启动eureka:<br/>
   注册中心优先没的说,task模块目前只用于根据连接数量计算websocket连接的动态路由,也不是运行环境的必要条件（如果不启动就是默认的等比负载）
 ## 4.启动客户端测试连接
-  * [web测试页面](https://github.com/liangQAQ/cloudpush/raw/master/tools/client.html)<br/>
+  * [web测试页面](https://github.com/liangQAQ/cloudpush/raw/master/tools/client.rar)<br/>
   本人由于涉猎的广度有限。。目前只能用简单的web页面连websocket进行测试..其他客户端sdk等待大家来开发+_+.
