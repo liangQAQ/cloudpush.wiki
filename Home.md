@@ -27,9 +27,8 @@ cloudpush是我对于springcloud微服务框架的一个学习实践，旨在学
 ## 3.启动各模块cloudpush*
   * 优先启动eureka:<br/>
   注册中心优先没的说,task模块目前只用于根据连接数量计算websocket连接的动态路由,也不是运行环境的必要条件（如果不启动就是默认的等比负载）
-  * 启动命令
+  * 启动命令start.sh
 ```sh
-# start.sh
 #!/bin/sh
 java -jar -Xms1g -Xmx1g -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m -XX:+UseConcMarkSweepGC -XX:+UseParNewGC -XX:+CMSParallelRemarkEnabled -XX:+CMSClassUnloadingEnabled -XX:+UseFastAccessorMethods -XX:+UseCMSInitiatingOccupancyOnly -XX:CMSInitiatingOccupancyFraction=70 cloudpush-eureka.jar >> eureka.log &
 java -jar -Xms2g -Xmx2g -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m -XX:+UseConcMarkSweepGC -XX:+UseParNewGC -XX:+CMSParallelRemarkEnabled -XX:+CMSClassUnloadingEnabled -XX:+UseFastAccessorMethods -XX:+UseCMSInitiatingOccupancyOnly -XX:CMSInitiatingOccupancyFraction=70 cloudpush-websocket.jar >> websocket.log &
