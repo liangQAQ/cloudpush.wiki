@@ -17,27 +17,14 @@ cloudpush是我对于springcloud微服务框架的一个学习实践，旨在学
   * 3.配置域名
 ```sh
 # 域名
-172.31.236.11 NacosCloudpush
-172.31.236.11 EurekaCloudpush
-172.31.132.191 RedisCloudpush
-172.31.132.191 RocketmqCloudpush
+*.*.*.* NacosCloudpush
+*.*.*.* EurekaCloudpush
+*.*.*.* RedisCloudpush
+*.*.*.* RocketmqCloudpush
 ```
 ## 2.启动redis,RocketMQ
   略。。网上的介绍有很多。。这里不赘述了
 ## 3.启动各模块cloudpush*
-  * 设置各模块配置中心:<br/>
-用于各服务从配置中心来获取eureka,redis,mq等中间件公共地址<br/>
-路径:`cloudpush*\src\main\resources\bootstrap.properties`中<br/>
-```sh
-# 修改配置中心url
-spring.cloud.nacos.config.server-addr=*.*.*.*:8848
-```
-  * 设置websocket服务节点的所在ip<br/>
-  由于启动的netty端口做websocket服务而不是springboot自带的tomcat端口，不能根据服务名路由，而且这里websocket的握手请求有通过网关优先分配给较少连接数的服务的设计,所以这里需要手动配置websocket应用节点的ip，即网关通过该ip来访问到具体的websocket应用的地址(一般为与网关通信的内网地址),端口会自适不用配置(默认从9000开始绑定，启动不成功就+1再尝试绑定，直到启动成功为止),启动成功后会写入redis进行计算<br/>
-路径:`cloudpush-websocket\src\main\resources\application.yml`<br/>
-```
-hostip: *.*.*.*
-```
   * 优先启动eureka:<br/>
   注册中心优先没的说,task模块目前只用于根据连接数量计算websocket连接的动态路由,也不是运行环境的必要条件（如果不启动就是默认的等比负载）
 ## 4.启动客户端测试连接
