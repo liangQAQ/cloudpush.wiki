@@ -1,4 +1,12 @@
 cloudpush是我对于springcloud微服务框架的一个学习实践，旨在学习微服务架构的同时，实现一个基于websocket协议，可水平拓展的分布式推送产品。
+# 域名配置
+```sh
+# 域名
+*.*.*.* NacosCloudpush
+*.*.*.* EurekaCloudpush
+*.*.*.* RedisCloudpush
+*.*.*.* RocketmqCloudpush
+```
 # cloudpush部署
   1.启动配置中心nacos<br/>
   2.启动中间件redis,RocketMQ<br/>
@@ -14,14 +22,6 @@ cloudpush是我对于springcloud微服务框架的一个学习实践，旨在学
   ![启动1](https://github.com/liangQAQ/cloudpush/blob/master/README/wiki/nacos-start.jpg)
   ![启动2](https://github.com/liangQAQ/cloudpush/blob/master/README/wiki/nacos-login.jpg)
   * 2.导入第二部中准备的zip配置文件(直接选择整个压缩包就行，不用解压)
-  * 3.配置域名
-```sh
-# 域名
-*.*.*.* NacosCloudpush
-*.*.*.* EurekaCloudpush
-*.*.*.* RedisCloudpush
-*.*.*.* RocketmqCloudpush
-```
 ## 2.启动redis,RocketMQ
   略。。网上的介绍有很多。。这里不赘述了
 ## 3.启动各模块cloudpush*
