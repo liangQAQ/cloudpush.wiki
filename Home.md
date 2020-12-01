@@ -13,9 +13,15 @@ cloudpush是我对于springcloud微服务框架的一个学习实践，旨在学
   * 1.解压安装包，进入bin目录下启动,默认的账号密码均为nacos。<br/>
   ![启动1](https://github.com/liangQAQ/cloudpush/blob/master/README/wiki/nacos-start.jpg)
   ![启动2](https://github.com/liangQAQ/cloudpush/blob/master/README/wiki/nacos-login.jpg)
-  * 2.导入第二部中准备的zip配置文件(直接选择整个压缩包就行，不用解压)，修改具体服务地址为自己环境的数值
-  ![导入1](https://github.com/liangQAQ/cloudpush/blob/master/README/wiki/nacos-import.jpg)
-  ![导入2](https://github.com/liangQAQ/cloudpush/blob/master/README/wiki/nacos-update.jpg)
+  * 2.导入第二部中准备的zip配置文件(直接选择整个压缩包就行，不用解压)
+  * 3.配置域名
+```sh
+# 域名
+172.31.236.11 NacosCloudpush
+172.31.236.11 EurekaCloudpush
+172.31.132.191 RedisCloudpush
+172.31.132.191 RocketmqCloudpush
+```
 ## 2.启动redis,RocketMQ
   略。。网上的介绍有很多。。这里不赘述了
 ## 3.启动各模块cloudpush*
